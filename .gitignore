@@ -12,6 +12,7 @@ src/*.baggages
 compile_commands.json
 include/versions.h
 include/buildtime.h
+include/webassets.h
 */*-backups/*.zip
 lib/Organization/**
 xml/**

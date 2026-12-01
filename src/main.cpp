@@ -45,10 +45,13 @@ void setup()
         for (;;)
         {
             openknxDaliModule.loop1(knx.configured());
+            iotGateway.process();
             vTaskDelay(1);  // yield to lower-prio tasks on this core
         }
-    }, "daliModuleLoop1", 8192, NULL, 5, nullptr, 1);
+    }, "daliModuleLoop1", 6144, NULL, 5, nullptr, 1);
     //                          ^prio=5  ^core=APP_CPU (opposite of WiFi/IP)
+    // Stack: gemessen ~1,9 KB genutzt inkl. iotGateway.process(). Der Heap ist auf dem
+    // ESP32 knapp (~25 KB frei), daher nicht großzügiger als nötig.
     #endif
 
     while(!setup1_ready) {
